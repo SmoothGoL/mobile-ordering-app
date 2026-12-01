@@ -1,15 +1,10 @@
-import { BrowserRouter } from "react-router-dom";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { describe, expect, it } from "vitest";
 import App from "./App";
 
 function renderApp() {
-  return render(
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>,
-  );
+  return render(<App />);
 }
 
 describe("Mobile ordering app user flows", () => {
