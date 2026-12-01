@@ -54,7 +54,7 @@ export default function Home({ cart }) {
         </MenuList>
         {hasActiveOrder && (
           <OrderSection
-            orderedItems={orderedItems}
+            hasOrderItems={orderedItems.length > 0}
             totalPrice={totalPrice}
             showPaymentModal={showPaymentModal}
           >

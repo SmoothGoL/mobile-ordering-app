@@ -1,14 +1,12 @@
 export default function OrderedItems({
-  orderedItems,
+  hasOrderItems,
   totalPrice,
   children,
   showPaymentModal,
 }) {
-  const hasItems = orderedItems.length > 0;
-
   return (
     <section id="order" className="order">
-      {hasItems && (
+      {hasOrderItems && (
         <>
           <h2 className="order-title">Your order</h2>
           <ul className="order-list">{children}</ul>
@@ -17,7 +15,7 @@ export default function OrderedItems({
       )}
       <div
         className="total-price-container"
-        style={{ marginTop: hasItems ? "0" : "30px" }}
+        style={{ marginTop: hasOrderItems ? "0" : "30px" }}
       >
         <span className="total-price">Total price:</span>
         <span className="order-price">${totalPrice}</span>
@@ -27,7 +25,7 @@ export default function OrderedItems({
         id="complete-order-btn"
         className="complete-order-btn"
         onClick={showPaymentModal}
-        disabled={!hasItems}
+        disabled={!hasOrderItems}
       >
         Complete order
       </button>
