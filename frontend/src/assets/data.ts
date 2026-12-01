@@ -1,4 +1,12 @@
-export const menuArray = [
+type MenuItem = {
+  name: string;
+  ingredients: string[];
+  id: number;
+  price: number;
+  emoji: string;
+};
+
+export const menuArray: MenuItem[] = [
   {
     name: "Pizza",
     ingredients: ["pepperoni", "mushroom", "mozzarella", "salami", "garlic"],
