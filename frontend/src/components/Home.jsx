@@ -1,5 +1,6 @@
 import { useState } from "react";
 import MenuList from "./MenuList";
+import MenuItem from "./MenuItem";
 import OrderedItems from "./OrderedItems";
 import PaymentModal from "./PaymentModal";
 import ThankYouMessage from "./ThankYouMessage";
@@ -45,7 +46,11 @@ export default function Home({ cart }) {
   return (
     <>
       <main>
-        <MenuList menuItems={menuArray} onAddItem={handleAddItem} />
+        <MenuList>
+          {menuArray.map((menuItem) => (
+            <MenuItem onAddItem={handleAddItem} item={menuItem} />
+          ))}
+        </MenuList>
         {hasActiveOrder && (
           <OrderedItems
             orderedItems={orderedItems}

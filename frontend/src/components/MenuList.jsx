@@ -1,15 +1,7 @@
-import MenuItem from "./MenuItem";
-
-export default function MenuList({ menuItems, onAddItem }) {
+export default function MenuList({ children }) {
   return (
     <section id="menu-items" className="menu-items" aria-label="Menu">
-      <ul className="menu-list">
-        {menuItems.map((menuItem) => (
-          <li key={menuItem.id}>
-            <MenuItem item={menuItem} onAddItem={onAddItem} />
-          </li>
-        ))}
-      </ul>
+      <ul className="menu-list">{children}</ul>
     </section>
   );
 }
