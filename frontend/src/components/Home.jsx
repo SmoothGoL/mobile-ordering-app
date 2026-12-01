@@ -1,7 +1,8 @@
 import { useState } from "react";
 import MenuList from "./MenuList";
 import MenuItem from "./MenuItem";
-import OrderedItems from "./OrderedItems";
+import OrderSection from "./OrderSection";
+import OrderItem from "./OrderItem";
 import PaymentModal from "./PaymentModal";
 import ThankYouMessage from "./ThankYouMessage";
 import { menuArray } from "../assets/data";
@@ -52,14 +53,20 @@ export default function Home({ cart }) {
           ))}
         </MenuList>
         {hasActiveOrder && (
-          <OrderedItems
+          <OrderSection
             orderedItems={orderedItems}
             totalPrice={totalPrice}
-            onAddItem={handleAddItem}
-            onDecrementItem={decrementItem}
-            onRemoveItem={removeFromCart}
             showPaymentModal={showPaymentModal}
-          />
+          >
+            {orderedItems.map((item) => (
+              <OrderItem
+                item={item}
+                onAddItem={handleAddItem}
+                onDecrementItem={decrementItem}
+                onRemoveItem={removeFromCart}
+              />
+            ))}
+          </OrderSection>
         )}
         {completedOrderName !== null && (
           <ThankYouMessage userName={completedOrderName} />
