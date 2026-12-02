@@ -20,8 +20,8 @@ export default function Home({ cart }) {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [completedOrderName, setCompletedOrderName] = useState(null);
 
-  function handleAddItem(newItemId) {
-    addToCart(newItemId);
+  function handleAddItem(itemId) {
+    addToCart(itemId);
     setHasActiveOrder(true);
     setCompletedOrderName(null);
   }

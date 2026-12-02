@@ -1,4 +1,11 @@
-export default function MenuItem({ item, onAddItem }) {
+import type { MenuItem } from "../assets/data";
+
+type MenuItemProps = {
+  item: MenuItem;
+  onAddItem: (itemId: number) => void;
+};
+
+export default function MenuItem({ item, onAddItem }: MenuItemProps) {
   return (
     <li>
       <section className="menu-item" aria-label={item.name}>
