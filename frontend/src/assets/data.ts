@@ -29,3 +29,5 @@ export const menuArray: MenuItem[] = [
     id: 2,
   },
 ];
+
+export type { MenuItem };

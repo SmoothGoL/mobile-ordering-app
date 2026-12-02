@@ -1,14 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { MenuItem } from "../assets/data";
 
 const CART_STORAGE_KEY = "mobile-ordering-app:cart";
 
-function loadCartFromStorage() {
+export type CartItem = {
+  itemId: number;
+  quantity: number;
+};
+
+export interface OrderedItem extends MenuItem {
+  quantity: number;
+  subtotal: number;
+}
+
+function loadCartFromStorage(): CartItem[] {
   try {
     const savedCart = localStorage.getItem(CART_STORAGE_KEY);
     if (!savedCart) return [];
     const parsed = JSON.parse(savedCart);
     if (!Array.isArray(parsed)) return [];
-    const deduplicated = new Map();
+    const deduplicated = new Map<number, number>();
     for (const item of parsed) {
       if (
         item &&
@@ -28,7 +39,7 @@ function loadCartFromStorage() {
   }
 }
 
-export function useCart(menuItems) {
+export function useCart(menuItems: MenuItem[]) {
   const [cart, setCart] = useState(loadCartFromStorage);
 
   useEffect(() => {
@@ -45,7 +56,7 @@ export function useCart(menuItems) {
   );
 
   const addToCart = useCallback(
-    (itemId) => {
+    (itemId: number) => {
       if (!menuItemsById.has(itemId)) return;
       setCart((prevCart) => {
         const existingItem = prevCart.find(
@@ -64,7 +75,7 @@ export function useCart(menuItems) {
     [menuItemsById],
   );
 
-  const decrementItem = useCallback((itemId) => {
+  const decrementItem = useCallback((itemId: number) => {
     setCart((prevCart) =>
       prevCart
         .map((cartItem) =>
@@ -76,7 +87,7 @@ export function useCart(menuItems) {
     );
   }, []);
 
-  const removeFromCart = useCallback((itemId) => {
+  const removeFromCart = useCallback((itemId: number) => {
     setCart((prevCart) =>
       prevCart.filter((cartItem) => cartItem.itemId !== itemId),
     );
@@ -88,7 +99,7 @@ export function useCart(menuItems) {
 
   const orderedItems = useMemo(
     () =>
-      cart.reduce((items, cartItem) => {
+      cart.reduce<OrderedItem[]>((items, cartItem) => {
         const menuItem = menuItemsById.get(cartItem.itemId);
         if (!menuItem) return items;
         items.push({
