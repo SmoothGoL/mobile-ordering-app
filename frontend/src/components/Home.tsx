@@ -6,8 +6,13 @@ import OrderItem from "./OrderItem";
 import PaymentModal from "./PaymentModal";
 import ThankYouMessage from "./ThankYouMessage";
 import { menuArray } from "../assets/data";
+import type { Cart } from "../hooks/useCart";
 
-export default function Home({ cart }) {
+type HomeProps = {
+  cart: Cart;
+};
+
+export default function Home({ cart }: HomeProps) {
   const {
     orderedItems,
     totalPrice,
@@ -18,15 +23,17 @@ export default function Home({ cart }) {
   } = cart;
   const [hasActiveOrder, setHasActiveOrder] = useState(orderedItems.length > 0);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [completedOrderName, setCompletedOrderName] = useState(null);
+  const [completedOrderName, setCompletedOrderName] = useState<string | null>(
+    null,
+  );
 
-  function handleAddItem(itemId) {
+  function handleAddItem(itemId: number) {
     addToCart(itemId);
     setHasActiveOrder(true);
     setCompletedOrderName(null);
   }
 
-  function completePayment(paymentFormData) {
+  function completePayment(paymentFormData: FormData) {
     const rawName = paymentFormData.get("name");
     const name = typeof rawName === "string" ? rawName.trim() : "";
     if (!name) return;

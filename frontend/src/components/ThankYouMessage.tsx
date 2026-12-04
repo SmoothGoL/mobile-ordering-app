@@ -1,4 +1,8 @@
-export default function ThankYouMessage({ userName }) {
+type ThankYouMessageProps = {
+  userName: string;
+};
+
+export default function ThankYouMessage({ userName }: ThankYouMessageProps) {
   return (
     <div
       id="thank-you-message-container"

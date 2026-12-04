@@ -7,6 +7,19 @@ function renderApp() {
   return render(<App />);
 }
 
+function queryHtmlElement(root: ParentNode, selector: string): HTMLElement {
+  const element = root.querySelector(selector);
+  if (!(element instanceof HTMLElement)) {
+    throw new Error(`Expected HTMLElement for selector: ${selector}`);
+  }
+  return element;
+}
+
+function readStoredCart(): unknown {
+  const raw = localStorage.getItem("mobile-ordering-app:cart");
+  return raw === null ? null : JSON.parse(raw);
+}
+
 describe("Mobile ordering app user flows", () => {
   it("renders the header and full menu in the initial browsing state", async () => {
     await renderApp();
@@ -71,26 +84,26 @@ describe("Mobile ordering app user flows", () => {
       .toBeVisible();
     await expect.element(page.getByText("x1")).toBeVisible();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$14");
 
     // Increase quantity from the order row and from the menu item button
     await page.getByRole("button", { name: "Increase Pizza quantity" }).click();
     await expect.element(page.getByText("x2")).toBeVisible();
     await expect
-      .element(container.querySelector(".order-item-container .order-price"))
+      .element(queryHtmlElement(container, ".order-item-container .order-price"))
       .toHaveTextContent("$28");
 
     await page.getByRole("button", { name: "Add Pizza to order" }).click();
     await expect.element(page.getByText("x3")).toBeVisible();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$42");
 
     // Add another item and verify combined total
     await page.getByRole("button", { name: "Add Beer to order" }).click();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$54");
 
     // Decrease Beer from x1 to 0 removes it from the order
@@ -99,7 +112,7 @@ describe("Mobile ordering app user flows", () => {
       .element(page.getByRole("button", { name: "Remove Beer from order" }))
       .not.toBeInTheDocument();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$42");
 
     // Remove Pizza completely regardless of quantity
@@ -108,7 +121,7 @@ describe("Mobile ordering app user flows", () => {
       .element(page.getByRole("heading", { name: "Your order" }))
       .not.toBeInTheDocument();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$0");
     await expect
       .element(page.getByRole("button", { name: "Complete order" }))
@@ -123,7 +136,9 @@ describe("Mobile ordering app user flows", () => {
     await page.getByRole("button", { name: "Add Beer to order" }).click();
 
     await expect
-      .element(firstRender.container.querySelector(".total-price-container"))
+      .element(
+        queryHtmlElement(firstRender.container, ".total-price-container"),
+      )
       .toHaveTextContent("Total price:$38");
 
     await firstRender.unmount();
@@ -146,7 +161,9 @@ describe("Mobile ordering app user flows", () => {
       .element(page.getByRole("button", { name: "Remove Beer from order" }))
       .toBeVisible();
     await expect
-      .element(reloadedRender.container.querySelector(".total-price-container"))
+      .element(
+        queryHtmlElement(reloadedRender.container, ".total-price-container"),
+      )
       .toHaveTextContent("Total price:$38");
   });
 
@@ -166,7 +183,7 @@ describe("Mobile ordering app user flows", () => {
     await page.getByRole("button", { name: "Close payment modal" }).click();
     await expect.element(modalHeading).not.toBeVisible();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$12");
 
     // Dismiss via Escape key
@@ -176,7 +193,7 @@ describe("Mobile ordering app user flows", () => {
     await userEvent.keyboard("{Escape}");
     await expect.element(modalHeading).not.toBeVisible();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$12");
 
     // Dismiss via backdrop click outside the dialog box
@@ -186,7 +203,7 @@ describe("Mobile ordering app user flows", () => {
     await userEvent.pointer({ coords: { x: 5, y: 5 }, keys: "[MouseLeft]" });
     await expect.element(modalHeading).not.toBeVisible();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$12");
   });
 
@@ -261,6 +278,9 @@ describe("Mobile ordering app user flows", () => {
 
     // Too-short card number (< 8 digits) and CVV (< 3 digits) fail native validation
     const paymentForm = container.querySelector("#payment-form");
+    if (!(paymentForm instanceof HTMLFormElement)) {
+      throw new Error("Expected #payment-form to be an HTMLFormElement");
+    }
     expect(paymentForm.checkValidity()).toBe(false);
 
     await payButton.click();
@@ -304,9 +324,7 @@ describe("Mobile ordering app user flows", () => {
     await expect
       .element(page.getByRole("heading", { name: "Your order" }))
       .not.toBeInTheDocument();
-    expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
-    ).toEqual([]);
+    expect(readStoredCart()).toEqual([]);
 
     // Starting a new order replaces the thank-you message with a fresh cart
     await page.getByRole("button", { name: "Add Beer to order" }).click();
@@ -319,7 +337,7 @@ describe("Mobile ordering app user flows", () => {
       .toBeVisible();
     await expect.element(page.getByText("x1")).toBeVisible();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$12");
   });
 
@@ -402,7 +420,7 @@ describe("Mobile ordering app user flows", () => {
     await page.getByRole("button", { name: "Add Hamburger to order" }).click();
     await expect.element(completeOrderBtn).toBeEnabled();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$12");
   });
 
@@ -443,6 +461,9 @@ describe("Mobile ordering app user flows", () => {
     await userEvent.fill(page.getByLabelText("CVV"), "123");
 
     const paymentForm = container.querySelector("#payment-form");
+    if (!(paymentForm instanceof HTMLFormElement)) {
+      throw new Error("Expected #payment-form to be an HTMLFormElement");
+    }
     expect(paymentForm.checkValidity()).toBe(false);
 
     await page.getByRole("button", { name: "Pay" }).click();
@@ -454,7 +475,7 @@ describe("Mobile ordering app user flows", () => {
       .element(page.getByText(/Thanks, .*! Your order is on its way!/))
       .not.toBeInTheDocument();
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$14");
   });
 
@@ -483,9 +504,7 @@ describe("Mobile ordering app user flows", () => {
     await expect
       .element(page.getByRole("heading", { name: "Your order" }))
       .not.toBeInTheDocument();
-    await expect
-      .poll(() => JSON.parse(localStorage.getItem("mobile-ordering-app:cart")))
-      .toEqual([]);
+    await expect.poll(readStoredCart).toEqual([]);
   });
 
   it("adjusts one item quantity without affecting other items in a multi-item order", async () => {
@@ -498,36 +517,36 @@ describe("Mobile ordering app user flows", () => {
     const orderRows = container.querySelectorAll(".order-item-container");
     expect(orderRows).toHaveLength(2);
     await expect
-      .element(orderRows[0].querySelector(".order-item"))
+      .element(queryHtmlElement(orderRows[0], ".order-item"))
       .toHaveTextContent("Pizza x2");
     await expect
-      .element(orderRows[0].querySelector(".order-price"))
+      .element(queryHtmlElement(orderRows[0], ".order-price"))
       .toHaveTextContent("$28");
     await expect
-      .element(orderRows[1].querySelector(".order-item"))
+      .element(queryHtmlElement(orderRows[1], ".order-item"))
       .toHaveTextContent("Hamburger x1");
     await expect
-      .element(orderRows[1].querySelector(".order-price"))
+      .element(queryHtmlElement(orderRows[1], ".order-price"))
       .toHaveTextContent("$12");
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$40");
 
     await page.getByRole("button", { name: "Decrease Pizza quantity" }).click();
     await expect
-      .element(orderRows[0].querySelector(".order-item"))
+      .element(queryHtmlElement(orderRows[0], ".order-item"))
       .toHaveTextContent("Pizza x1");
     await expect
-      .element(orderRows[0].querySelector(".order-price"))
+      .element(queryHtmlElement(orderRows[0], ".order-price"))
       .toHaveTextContent("$14");
     await expect
-      .element(orderRows[1].querySelector(".order-item"))
+      .element(queryHtmlElement(orderRows[1], ".order-item"))
       .toHaveTextContent("Hamburger x1");
     await expect
-      .element(orderRows[1].querySelector(".order-price"))
+      .element(queryHtmlElement(orderRows[1], ".order-price"))
       .toHaveTextContent("$12");
     await expect
-      .element(container.querySelector(".total-price-container"))
+      .element(queryHtmlElement(container, ".total-price-container"))
       .toHaveTextContent("Total price:$26");
   });
 });

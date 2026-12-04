@@ -1,9 +1,18 @@
+import type { OrderedItem } from "../hooks/useCart";
+
+type OrderItemProps = {
+  item: OrderedItem;
+  onAddItem: (itemId: number) => void;
+  onDecrementItem: (itemId: number) => void;
+  onRemoveItem: (itemId: number) => void;
+};
+
 export default function OrderItem({
   item,
   onAddItem,
   onDecrementItem,
   onRemoveItem,
-}) {
+}: OrderItemProps) {
   return (
     <li className="order-item-container" key={item.id}>
       <span className="order-item">

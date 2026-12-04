@@ -1,6 +1,10 @@
 import headerImage from "../assets/images/header.png";
 
-export default function Header({ numberOfItems }) {
+type HeaderProps = {
+  numberOfItems: number;
+};
+
+export default function Header({ numberOfItems }: HeaderProps) {
   return (
     <header>
       <img

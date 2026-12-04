@@ -1,11 +1,17 @@
 import { renderHook } from "vitest-browser-react";
 import { describe, expect, it, vi } from "vitest";
 import { useCart } from "./useCart";
+import type { MenuItem } from "../assets/data";
 
-const sampleMenu = [
+const sampleMenu: MenuItem[] = [
   { id: 0, name: "Pizza", price: 14, ingredients: ["pepperoni"], emoji: "🍕" },
   { id: 1, name: "Hamburger", price: 12, ingredients: ["beef"], emoji: "🍔" },
 ];
+
+function readStoredCart(): unknown {
+  const raw = localStorage.getItem("mobile-ordering-app:cart");
+  return raw === null ? null : JSON.parse(raw);
+}
 
 describe("useCart", () => {
   it("starts with an empty cart when localStorage is empty", async () => {
@@ -14,7 +20,7 @@ describe("useCart", () => {
     expect(result.current.orderedItems).toEqual([]);
     expect(result.current.totalPrice).toBe(0);
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
   });
 
@@ -68,7 +74,7 @@ describe("useCart", () => {
     expect(result.current.orderedItems).toEqual([]);
     expect(result.current.totalPrice).toBe(0);
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
   });
 
@@ -101,7 +107,7 @@ describe("useCart", () => {
     expect(result.current.orderedItems).toEqual([]);
     expect(result.current.totalPrice).toBe(0);
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
   });
 
@@ -188,7 +194,7 @@ describe("useCart", () => {
     expect(result.current.orderedItems).toEqual([]);
     expect(result.current.totalPrice).toBe(0);
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
   });
 
@@ -199,14 +205,14 @@ describe("useCart", () => {
       result.current.addToCart(0);
     });
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([{ itemId: 0, quantity: 1 }]);
 
     await act(() => {
       result.current.decrementItem(0);
     });
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
 
     await act(() => {
@@ -216,7 +222,7 @@ describe("useCart", () => {
       result.current.removeFromCart(1);
     });
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
 
     await act(() => {
@@ -227,7 +233,7 @@ describe("useCart", () => {
       result.current.clearCart();
     });
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([]);
   });
 
@@ -241,9 +247,12 @@ describe("useCart", () => {
       ]),
     );
 
-    const { result, rerender } = await renderHook(({ menu }) => useCart(menu), {
-      initialProps: { menu: sampleMenu },
-    });
+    const { result, rerender } = await renderHook(
+      (props) => useCart(props?.menu ?? []),
+      {
+        initialProps: { menu: sampleMenu },
+      },
+    );
 
     expect(result.current.orderedItems).toHaveLength(1);
     expect(result.current.orderedItems[0]).toMatchObject({
@@ -329,7 +338,7 @@ describe("useCart", () => {
     });
     expect(result.current.totalPrice).toBe(52);
     expect(
-      JSON.parse(localStorage.getItem("mobile-ordering-app:cart")),
+      readStoredCart(),
     ).toEqual([
       { itemId: 0, quantity: 2 },
       { itemId: 1, quantity: 2 },

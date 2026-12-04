@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent, SyntheticEvent } from "react";
+
+type PaymentModalProps = {
+  isVisible: boolean;
+  onPaymentComplete: (paymentFormData: FormData) => void;
+  onClose: () => void;
+};
 
 export default function PaymentModal({
   isVisible,
   onPaymentComplete,
   onClose,
-}) {
-  const dialogRef = useRef(null);
+}: PaymentModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState("");
   const [cardNumber, setCardNumber] = useState("");
   const [cvv, setCvv] = useState("");
@@ -21,12 +28,12 @@ export default function PaymentModal({
     }
   }, [isVisible]);
 
-  function handleCancel(e) {
+  function handleCancel(e: SyntheticEvent<HTMLDialogElement>) {
     e.preventDefault();
     onClose();
   }
 
-  function handleBackdropClick(e) {
+  function handleBackdropClick(e: MouseEvent<HTMLDialogElement>) {
     const dialog = dialogRef.current;
     if (!dialog) return;
     const rect = dialog.getBoundingClientRect();
@@ -40,7 +47,7 @@ export default function PaymentModal({
     }
   }
 
-  function handleFormAction(paymentFormData) {
+  function handleFormAction(paymentFormData: FormData) {
     onPaymentComplete(paymentFormData);
     setName("");
     setCardNumber("");

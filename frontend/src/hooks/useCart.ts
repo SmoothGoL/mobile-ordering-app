@@ -17,13 +17,17 @@ function loadCartFromStorage(): CartItem[] {
   try {
     const savedCart = localStorage.getItem(CART_STORAGE_KEY);
     if (!savedCart) return [];
-    const parsed = JSON.parse(savedCart);
+    const parsed: unknown = JSON.parse(savedCart);
     if (!Array.isArray(parsed)) return [];
     const deduplicated = new Map<number, number>();
     for (const item of parsed) {
       if (
-        item &&
-        item.itemId != null &&
+        typeof item === "object" &&
+        item !== null &&
+        "itemId" in item &&
+        "quantity" in item &&
+        typeof item.itemId === "number" &&
+        typeof item.quantity === "number" &&
         Number.isInteger(item.quantity) &&
         item.quantity > 0
       ) {
@@ -132,3 +136,5 @@ export function useCart(menuItems: MenuItem[]) {
     clearCart,
   };
 }
+
+export type Cart = ReturnType<typeof useCart>;

@@ -1,9 +1,18 @@
+import type { ReactNode } from "react";
+
+type OrderSectionProps = {
+  hasOrderItems: boolean;
+  totalPrice: number;
+  children: ReactNode;
+  showPaymentModal: () => void;
+};
+
 export default function OrderedItems({
   hasOrderItems,
   totalPrice,
   children,
   showPaymentModal,
-}) {
+}: OrderSectionProps) {
   return (
     <section id="order" className="order">
       {hasOrderItems && (
