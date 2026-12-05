@@ -1,0 +1,14 @@
+# Ignore version control and environment files
+
+.git
+*.env
+
+# Ignore dependencies and logs
+
+node_modules/
+*.log
+
+# Ignore all markdown files except README.md
+
+*.md
+!README.md
