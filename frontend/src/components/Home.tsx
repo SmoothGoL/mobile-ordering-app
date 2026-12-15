@@ -56,7 +56,11 @@ export default function Home({ cart }: HomeProps) {
       <main>
         <MenuList>
           {menuArray.map((menuItem) => (
-            <MenuItem onAddItem={handleAddItem} item={menuItem} />
+            <MenuItem
+              onAddItem={handleAddItem}
+              key={menuItem.id}
+              item={menuItem}
+            />
           ))}
         </MenuList>
         {hasActiveOrder && (
