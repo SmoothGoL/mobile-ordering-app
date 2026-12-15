@@ -17,7 +17,7 @@ function activeStyles({ isActive }: activeStylesParams) {
         borderRadius: "6px",
         fontWeight: "bold",
       }
-    : null;
+    : undefined;
 }
 
 export default function Header({ numberOfItems }: HeaderProps) {
