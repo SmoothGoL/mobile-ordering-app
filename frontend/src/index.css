@@ -14,8 +14,6 @@
 
 body {
   margin: 0;
-  font-weight: 400;
-  font-family: "Smythe", cursive, serif;
 }
 
 button {
@@ -65,6 +63,8 @@ main {
   max-width: 600px;
   margin: 0 auto;
   box-sizing: border-box;
+  font-weight: 400;
+  font-family: "Smythe", cursive, serif;
 }
 
 .menu-list,

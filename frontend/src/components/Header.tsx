@@ -32,8 +32,8 @@ export default function Header({ numberOfItems }: HeaderProps) {
         <NavLink to="." end style={activeStyles}>
           Home / Cart ({numberOfItems})
         </NavLink>
-        <NavLink to="/account" style={activeStyles}>
-          Account
+        <NavLink to="/about" style={activeStyles}>
+          About
         </NavLink>
       </nav>
     </header>
