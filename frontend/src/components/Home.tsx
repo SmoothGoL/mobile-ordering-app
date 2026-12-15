@@ -72,6 +72,7 @@ export default function Home({ cart }: HomeProps) {
             {orderedItems.map((item) => (
               <OrderItem
                 item={item}
+                key={item.id}
                 onAddItem={handleAddItem}
                 onDecrementItem={decrementItem}
                 onRemoveItem={removeFromCart}
