@@ -309,135 +309,55 @@ main {
   color: #1f1f1f;
 }
 
-.about-hero {
-  padding-bottom: 24px;
-  border-bottom: 1px solid #d2d2d2;
-}
-
 .about-title {
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 400;
   margin: 12px 0 8px;
 }
 
-.about-subtitle {
+.about-lead {
   font-family: "Inter", sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: #8b8b8b;
-  margin: 0;
+  margin: 0 0 24px;
 }
 
 .about-section {
-  padding: 26px 0;
-  border-bottom: 1px solid #d2d2d2;
+  padding: 20px 0;
+  border-top: 1px solid #d2d2d2;
 }
 
 .about-heading {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 400;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .about-text {
   font-family: "Inter", sans-serif;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #555;
-  margin: 0;
+  margin: 0 0 12px;
 }
 
-.about-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 16px;
+.about-text:last-child {
+  margin-bottom: 0;
 }
 
-.about-card {
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
-  padding: 18px 14px;
-  text-align: center;
-  background: #fafafa;
-}
-
-.about-card-icon {
+.about-link {
+  display: inline-block;
+  margin-top: 12px;
   font-family: "Inter", sans-serif;
-  font-size: 40px;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.about-card-title {
-  font-size: 22px;
-  font-weight: 400;
-  margin: 0 0 6px;
-}
-
-.about-card-text {
-  font-family: "Inter", sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #777;
-  margin: 0;
-}
-
-.about-info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.about-hours-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-family: "Inter", sans-serif;
-  font-size: 14px;
-  color: #555;
-}
-
-.about-hours-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 0;
-  border-bottom: 1px dashed #e5e5e5;
-}
-
-.about-hours-list li:last-child {
-  border-bottom: none;
-}
-
-.about-contact {
-  font-size: 20px;
-  margin: 12px 0 0;
+  font-size: 15px;
   color: #1f1f1f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.about-cta {
-  padding-top: 28px;
-}
-
-.about-menu-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 54px;
-  width: 100%;
-  border-radius: 3px;
-  background: #16db99;
-  color: #fff;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.about-menu-btn:hover {
-  background: #12c286;
+.about-link:hover {
+  color: #8b8b8b;
 }
 
 @media (max-width: 600px) {
@@ -457,44 +377,9 @@ main {
     margin: 2.5vw 0 0 auto;
   }
 
-  .about-hero {
-    padding-top: 16px;
-    padding-bottom: 20px;
-  }
-
   .about-title {
-    font-size: 30px;
-  }
-
-  .about-section {
-    padding: 20px 0;
-  }
-
-  .about-highlights {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .about-card {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 14px;
-    text-align: left;
-    align-items: center;
-    padding: 14px 16px;
-  }
-
-  .about-card-icon {
-    grid-row: 1 / -1;
-    font-size: 36px;
-    margin-bottom: 0;
-    text-align: center;
-  }
-
-  .about-info-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
+    font-size: 28px;
+    margin-top: 20px;
   }
 }
 
